@@ -4,32 +4,37 @@ on:
   push:
     branches: [ main ]
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
 jobs:
-  build-and-deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
 
-      - name: Install dependencies & build
+      - name: Install & build Next.js
         run: |
           npm ci
-          npm run build             # → genera out/
-          rm -rf docs                # borra un posible deploy anterior
-          mv out docs                # mueve out/ → docs/
+          npm run build       # → creates out/ via `output: 'export'`
 
-      - name: Disable Jekyll (no-process)
-        run: echo > docs/.nojekyll
-
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v2
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+      - name: Upload static files
+        uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: out          # directory to package for Pages
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
-        uses: actions/deploy-pages@v1
+        id: deploy
+        uses: actions/deploy-pages@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
