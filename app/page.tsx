@@ -91,7 +91,7 @@ export default function Home() {
               </div>
             </div>
             <div className="text-center text-white/80 text-sm mt-8">
-              <p>© {new Date().getFullYear()} José. All rights reserved.</p>
+              <p>©José. All rights reserved.</p>
             </div>
           </div>
         </footer>
