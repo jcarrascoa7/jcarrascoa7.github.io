@@ -1,0 +1,35 @@
+name: Deploy Next.js to GitHub Pages
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Install dependencies & build
+        run: |
+          npm ci
+          npm run build             # → genera out/
+          rm -rf docs                # borra un posible deploy anterior
+          mv out docs                # mueve out/ → docs/
+
+      - name: Disable Jekyll (no-process)
+        run: echo > docs/.nojekyll
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v2
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v1
+        with:
+          path: docs
+
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v1
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
