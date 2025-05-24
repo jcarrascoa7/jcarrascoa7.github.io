@@ -11,8 +11,7 @@ const roboto = Roboto({
 
 export const metadata: Metadata = {
   title: "José - Software Engineer Portfolio",
-  description: "Portfolio personal de José, Ingeniero de Software",
-    generator: 'v0.dev'
+  description: "Portfolio personal de José, Ingeniero de Software"
 }
 
 export default function RootLayout({
