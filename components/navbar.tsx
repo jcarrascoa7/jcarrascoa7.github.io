@@ -11,7 +11,6 @@ const Navbar: FC = () => {
       <div className="flex flex-col items-center space-y-4">
         <NavLink href="#about" label="About me" />
         <NavLink href="#education" label="Education" />
-        <NavLink href="#skills" label="Skills" />
         <NavLink href="#portfolio" label="Portfolio" />
       </div>
 

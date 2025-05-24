@@ -45,47 +45,19 @@ export default function Home() {
         {/* Footer con logos de empresas */}
         <footer className="bg-blue-900 dark:bg-blue-950 py-12 mt-20">
           <div className="container mx-auto px-8">
-            <h3 className="text-2xl font-bold text-white text-center mb-8">Companies I've Worked With</h3>
+            <h3 className="text-2xl font-bold text-white text-center mb-8">Companies I've Worked For</h3>
             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-8 items-center justify-items-center">
-              <div className="w-20 h-20 bg-white rounded-lg p-3 flex items-center justify-center">
+              <div className="w-32 h-32 rounded-lg p-3 flex items-center justify-center">
                 <img
-                  src="/placeholder.svg?height=60&width=60"
-                  alt="Company 1"
+                  src="/cipycs.png"
+                  alt="Cipycs"
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
-              <div className="w-20 h-20 bg-white rounded-lg p-3 flex items-center justify-center">
+              <div className="w-32 h-32 rounded-lg p-3 flex items-center justify-center">
                 <img
-                  src="/placeholder.svg?height=60&width=60"
-                  alt="Company 2"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
-              <div className="w-20 h-20 bg-white rounded-lg p-3 flex items-center justify-center">
-                <img
-                  src="/placeholder.svg?height=60&width=60"
-                  alt="Company 3"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
-              <div className="w-20 h-20 bg-white rounded-lg p-3 flex items-center justify-center">
-                <img
-                  src="/placeholder.svg?height=60&width=60"
-                  alt="Company 4"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
-              <div className="w-20 h-20 bg-white rounded-lg p-3 flex items-center justify-center">
-                <img
-                  src="/placeholder.svg?height=60&width=60"
-                  alt="Company 5"
-                  className="max-w-full max-h-full object-contain"
-                />
-              </div>
-              <div className="w-20 h-20 bg-white rounded-lg p-3 flex items-center justify-center">
-                <img
-                  src="/placeholder.svg?height=60&width=60"
-                  alt="Company 6"
+                  src="/buk.png"
+                  alt="Buk"
                   className="max-w-full max-h-full object-contain"
                 />
               </div>
