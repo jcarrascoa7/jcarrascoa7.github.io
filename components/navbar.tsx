@@ -18,7 +18,7 @@ const Navbar: FC = () => {
       {/* Redes sociales */}
       <div className="flex space-x-4 absolute bottom-8">
         <a
-          href="https://linkedin.com"
+          href="https://www.linkedin.com/in/jcarrascoa/"
           target="_blank"
           rel="noopener noreferrer"
           className="p-2 rounded-full hover:bg-blue-800 transition-colors"
@@ -27,7 +27,7 @@ const Navbar: FC = () => {
           <Linkedin size={24} />
         </a>
         <a
-          href="https://github.com"
+          href="https://github.com/jcarrascoa7"
           target="_blank"
           rel="noopener noreferrer"
           className="p-2 rounded-full hover:bg-blue-800 transition-colors"
