@@ -7,8 +7,16 @@ import { Github, Linkedin } from "lucide-react"
 const Navbar: FC = () => {
   return (
     <nav className="fixed left-0 top-0 h-full w-[180px] bg-blue-900 dark:bg-blue-950 text-white flex flex-col items-center justify-center py-8 px-4">
-      {/* Enlaces de navegación */}
-      <div className="flex flex-col items-center space-y-4">
+      {/* Foto de perfil en la parte superior */}
+      <div className="absolute top-6 left-1/2 -translate-x-1/2">
+        <img
+          src="/photo.png"
+          alt="José"
+          className="w-20 h-20 rounded-full object-cover"
+        />
+      </div>
+      {/* Enlaces de navegación centrados verticalmente */}
+      <div className="flex flex-col items-center space-y-4 z-10">
         <NavLink href="#about" label="About me" />
         <NavLink href="#education" label="Education" />
         <NavLink href="#portfolio" label="Portfolio" />
