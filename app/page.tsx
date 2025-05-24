@@ -31,7 +31,7 @@ export default function Home() {
             </div>
             <div className="mt-8 md:mt-0 flex-shrink-0">
               <div className="relative w-64 h-64 overflow-hidden">
-                <Image src="/placeholder.svg?height=256&width=256" alt="José" fill className="object-cover" priority />
+                <img src="/photo.png" alt="José" className="object-cover" />
               </div>
             </div>
           </section>
