@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>José Tomás Carrasco · Ingeniero de software</title>
+<meta name="description" content="Ingeniero de software en Neat; antes en Buda y Buk. MSc (IA &amp; XR), UC. Experiencia, proyectos, hackatones y CV.">
+<link rel="canonical" href="https://jcarrascoa7.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://jcarrascoa7.github.io/">
+<meta property="og:title" content="José Tomás Carrasco · Ingeniero de software">
+<meta property="og:description" content="Ingeniero de software en Neat; antes en Buda y Buk. MSc (IA &amp; XR), UC.">
+<meta property="og:image" content="https://jcarrascoa7.github.io/assets/og.jpg">
+<meta property="og:image:width" content="480">
+<meta property="og:image:height" content="480">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/ui.css">
+<style>
+  /* Recorrido como mapa de línea: cada sección es una línea azul y cada trabajo una estación que se enciende al llegar. */
+  :root {
+    --bg: #ffffff; --fg: #0d1838; --muted: #4a5677; --soft: #eef3ff; --rail: #d5e0fb;
+    --blue: #2457f0; --deep: #0d1838; --ui-c: var(--blue); --ui-on: #fff;
+    --f: "Overpass", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --gut: max(20px, env(safe-area-inset-left, 0px));
+    color-scheme: light;
+    scrollbar-color: #b3c3ec var(--bg);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; overflow-x: clip; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 400 18px/1.6 var(--f); -webkit-font-smoothing: antialiased; }
+  ::selection { background: #cfdcff; color: var(--fg); }
+  a { color: inherit; text-underline-offset: .22em; }
+  :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+  img { display: block; max-width: 100%; height: auto; }
+  h1, h2, h3 { margin: 0; line-height: 1.02; letter-spacing: -0.02em; text-wrap: balance; }
+  p { margin: 0; }
+  .wrap { max-width: 1160px; margin: 0 auto; padding-inline: var(--gut); }
+
+  .bar { position: sticky; top: 0; z-index: 10; background: rgb(255 255 255 / .94); backdrop-filter: blur(8px); box-shadow: 0 1px 0 var(--rail); }
+  .bar .wrap { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+  .bar .name { margin-right: auto; font-weight: 800; text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+  .bar .name::before { content: ""; width: 14px; height: 14px; border-radius: 50%; border: 4px solid var(--blue); }
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 22px 0; border-radius: 10px; font: 700 16px/1 var(--f); text-decoration: none; background: var(--blue); color: #fff; transition: background .2s; }
+  .btn:hover { background: var(--deep); }
+  .btn.ghost { background: var(--soft); color: var(--fg); }
+  .btn.ghost:hover { background: #dbe5ff; }
+  .bar .btn { min-height: 40px; font-size: 15px; padding-inline: 16px; }
+
+  /* Portada */
+  .hero { padding-block: clamp(48px, 8vw, 104px) clamp(40px, 6vw, 72px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: start; }
+  .hero h1 { font-size: clamp(38px, 5.6vw, 74px); font-weight: 900; letter-spacing: -0.035em; max-width: 17ch; }
+  .hero .face { grid-column: 2; grid-row: 1 / 3; width: clamp(180px, 19vw, 270px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 28px; border: 8px solid var(--blue); box-shadow: 0 0 0 6px #fff, 0 0 0 8px var(--rail); }
+  .hero .intro { grid-column: 1; display: flex; gap: 20px 40px; flex-wrap: wrap; align-items: center; }
+  .hero .intro p { max-width: 56ch; font-size: 19px; color: var(--muted); }
+  .hero .intro p b { color: var(--fg); }
+  .cta { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  /* Ruta horizontal de la portada */
+  .route { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); position: relative; }
+  .route::before { content: ""; position: absolute; left: 0; right: 0; top: 11px; height: 8px; border-radius: 4px; background: var(--blue); transform-origin: left; }
+  .route li { position: relative; padding-top: 48px; font-weight: 800; font-size: 18px; line-height: 1.2; }
+  .route li::before { content: ""; position: absolute; top: 0; left: 0; width: 30px; height: 30px; border-radius: 50%; background: #fff; border: 7px solid var(--blue); }
+  .route li.now::before { background: var(--blue); box-shadow: 0 0 0 6px #cfdcff; }
+  .route small { display: block; font-weight: 400; color: var(--muted); font-size: 15px; margin-top: 4px; }
+  .js .route::before { animation: draw 1.4s cubic-bezier(.16, 1, .3, 1) both; }
+  @keyframes draw { from { transform: scaleX(0); } }
+
+  /* Líneas y estaciones */
+  .line { position: relative; padding-block: 8px clamp(56px, 8vw, 96px); --p: 1; }
+  .line-head { display: flex; align-items: center; gap: 16px; padding-block: clamp(40px, 6vw, 72px) clamp(24px, 3vw, 40px); }
+  .badge { white-space: nowrap; display: inline-flex; align-items: center; min-height: 40px; padding: 4px 18px 0; border-radius: 999px; background: var(--blue); color: #fff; font-weight: 800; font-size: 16px; letter-spacing: .01em; }
+  .line-head h2 { font-size: clamp(30px, 4vw, 52px); font-weight: 900; letter-spacing: -0.03em; }
+  .track { position: relative; padding-left: 64px; }
+  .track::before, .track::after { content: ""; position: absolute; left: 11px; top: 0; bottom: 0; width: 8px; border-radius: 4px; }
+  .track::before { background: var(--rail); }
+  .track::after { background: var(--blue); transform-origin: top; transform: scaleY(var(--p)); }
+  .station { position: relative; padding-bottom: clamp(48px, 7vw, 88px); }
+  .station:last-child { padding-bottom: 0; }
+  .dot { position: absolute; left: -64px; top: 4px; width: 30px; height: 30px; border-radius: 50%; border: 7px solid var(--blue); background: var(--blue); z-index: 1; transition: background .35s, box-shadow .35s; box-shadow: 0 0 0 6px #fff; }
+  .js .station:not(.reached) .dot { background: #fff; border-color: var(--rail); }
+  .station h3 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 900; letter-spacing: -0.03em; }
+  .meta { color: var(--blue); font-weight: 700; font-size: 16px; margin-top: 8px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: clamp(24px, 4vw, 56px); margin-top: 20px; align-items: start; }
+  .body p + p { margin-top: 12px; }
+  .stack { color: var(--muted); font-size: 15px; margin-top: 16px; }
+  .note { color: var(--muted); font-size: 14px; margin-top: 12px; }
+  .links { margin-top: 18px; font-weight: 700; }
+
+  .shots { position: relative; padding-right: 12%; padding-bottom: 7%; }
+  .shots .d { width: 100%; border-radius: 12px; border: 1px solid var(--rail); box-shadow: 0 22px 44px -26px rgb(13 24 56 / .45); }
+  .shots .m { position: absolute; right: 0; bottom: 0; width: 25%; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; border-radius: 18px; border: 5px solid var(--deep); background: #fff; box-shadow: 0 20px 30px -16px rgb(13 24 56 / .55); }
+  .shots.solo { padding: 0; }
+
+  /* Cómo trabajo: mini línea de tres paradas */
+  .how { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; counter-reset: s; }
+  .how li { counter-increment: s; background: var(--soft); border-radius: 16px; padding: 22px; }
+  .how li::before { content: counter(s); display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 900; padding-top: 3px; margin-bottom: 14px; }
+  .how h4 { margin: 0 0 6px; font-size: 21px; line-height: 1.15; }
+  .how p { color: var(--muted); font-size: 17px; }
+  .how-h { font-size: 24px; font-weight: 900; margin-top: 8px; }
+
+  .station.edu { padding-bottom: 28px; }
+  .edu h3 { font-size: clamp(22px, 2.4vw, 30px); }
+  .edu p { color: var(--muted); margin-top: 6px; }
+
+  .contact { background: var(--blue); color: #fff; padding-block: clamp(64px, 9vw, 112px) 36px; }
+  .contact h2 { font-size: clamp(38px, 6vw, 80px); font-weight: 900; letter-spacing: -0.035em; max-width: 14ch; }
+  .contact .lead { margin-top: 16px; font-size: 19px; color: #f1f5ff; }
+  .contact .mail { display: inline-block; margin-top: 28px; font-weight: 800; font-size: clamp(20px, 2.8vw, 34px); word-break: break-all; }
+  .contact { --ui-c: #fff; --ui-on: var(--blue); --ui-hover: var(--blue); }
+  .contact-row { display: flex; gap: 14px 24px; flex-wrap: wrap; align-items: center; margin-top: 28px; }
+  .btn.light { background: #fff; color: var(--blue); }
+  .btn.light:hover { background: var(--deep); color: #fff; }
+  .sitios-intro { padding-left: 64px; margin: -12px 0 28px; }
+  .sitios-intro p { font-size: 19px; color: var(--muted); max-width: 52ch; }
+  .hack-p { max-width: 62ch; margin-top: 14px; }
+  .contact footer { margin-top: clamp(56px, 8vw, 88px); padding-top: 18px; border-top: 1px solid rgb(255 255 255 / .25); color: #eaf0ff; font-size: 14px; }
+  .contact ::selection { background: #fff; color: var(--blue); }
+  .contact :focus-visible { outline-color: #fff; }
+
+  @media (max-width: 900px) {
+    .body { grid-template-columns: minmax(0, 1fr); }
+    .body .shots { order: -1; }
+    .how { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .bar .btn { display: none; }
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero .face { grid-column: 1; grid-row: 1; width: min(100%, 180px); border-radius: 22px; border-width: 6px; }
+    .hero h1, .hero .intro { grid-column: 1; grid-row: auto; }
+    .hero .intro p, .sitios-intro p { font-size: 17px; }
+    .line-head { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .cta .btn { flex: 1 1 100%; }
+    .route { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-left: 52px; }
+    .route::before { left: 11px; right: auto; top: 0; bottom: 0; width: 8px; height: auto; transform-origin: top; }
+    .js .route::before { animation-name: drawY; }
+    .route li { padding-top: 2px; }
+    .route li::before { left: -52px; top: -2px; }
+    .track { padding-left: 46px; }
+    .dot { left: -46px; }
+    .sitios-intro { padding-left: 46px; }
+    .shots { padding-right: 15%; }
+    .shots .m { width: 31%; border-width: 4px; border-radius: 14px; }
+  }
+  @media (max-width: 360px) {
+    .bar .wrap { gap: 10px; }
+    .bar .name { font-size: 15px; gap: 0; }
+    .bar .name::before { display: none; }
+  }
+  @keyframes drawY { from { transform: scaleY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .route::before { animation: none; }
+    .dot { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <div class="wrap">
+    <a class="name" href="#top">José Tomás Carrasco</a>
+    <button class="lang-switch" type="button" role="switch" aria-checked="false" aria-label="English" data-lang-toggle><span>ES</span><span>EN</span></button>
+    <a class="btn ghost" href="assets/cv/CV_Jose_Tomas_Carrasco_ES.pdf" data-i18n-href="href.cv" download data-i18n="cta.cv">Descargar CV</a>
+    <a class="btn" href="#contacto" data-i18n="cta.write">Escríbeme</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero wrap">
+    <h1 data-i18n="hero.h1">Ingeniero de software construyendo productos que usan miles de personas.</h1>
+    <img class="face" src="assets/photo.webp" alt="José Tomás Carrasco" data-i18n-alt="alt.photo" width="480" height="480">
+    <div class="intro">
+      <p data-i18n="hero.p">Lidero loyalty y promociones en <b>Neat</b>; antes, <b>Buda</b> y <b>Buk</b>. MSc (IA &amp; XR) e Ing. Civil Industrial, UC. También hago sitios web para negocios.</p>
+      <div class="cta"><a class="btn" href="#trabajos" data-i18n="cta.work">Ver experiencia</a><a class="btn ghost" href="assets/cv/CV_Jose_Tomas_Carrasco_ES.pdf" data-i18n-href="href.cv" download data-i18n="cta.cv">Descargar CV</a></div>
+    </div>
+    <ol class="route" aria-label="Recorrido">
+      <li>PUC<small>2018</small></li>
+      <li>CIPYCS<small>2022</small></li>
+      <li>Buk<small>2025</small></li>
+      <li>Buda<small>2026</small></li>
+      <li class="now">Neat<small data-i18n="route.now">hoy</small></li>
+    </ol>
+  </section>
+
+  <section id="trabajos" class="line wrap" aria-labelledby="trabajos-h">
+    <div class="line-head"><span class="badge" data-i18n="nav.trabajos">Trabajos</span><h2 id="trabajos-h" data-i18n="trabajos.h">Dónde he trabajado</h2></div>
+    <div class="track">
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Neat</h3>
+        <p class="meta" data-i18n="neat.meta">Semi Senior Growth Engineer • jul. 2026 – hoy</p>
+        <div class="body">
+          <div>
+            <p data-i18n="neat.what">App para pagar cuentas con tarjeta: arriendo, gastos comunes, colegios y más.</p>
+            <p data-i18n="neat.did">Lidero recompensas y loyalty (NeatClub): subí las misiones reclamadas de 32% a 61% y bajé 82% las entregas de puntos fallidas.</p>
+            <p class="links"><a href="https://www.neatpagos.com" rel="noopener" target="_blank">neatpagos.com ↗</a></p>
+          </div>
+          <div class="shots"><img class="d" src="assets/neat-desktop.webp" alt="Sitio de Neat en computador" data-i18n-alt="alt.neat.d" width="1280" height="800" loading="lazy"><img class="m" src="assets/neat-mobile.webp" alt="Sitio de Neat en celular" data-i18n-alt="alt.neat.m" width="400" height="866" loading="lazy"></div>
+        </div>
+      </article>
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Buda.com</h3>
+        <p class="meta" data-i18n="buda.meta">Software Engineer • feb. – may. 2026</p>
+        <div class="body">
+          <div>
+            <p data-i18n="buda.what">Exchange chileno de cripto y envíos de dinero al extranjero.</p>
+            <p data-i18n="buda.did">Construí la firma de T&amp;C para 600.000+ usuarios en 3 países y devoluciones autogestionadas: −90% de solicitudes.</p>
+            <p class="links"><a href="https://www.buda.com" rel="noopener" target="_blank">buda.com ↗</a></p>
+          </div>
+          <div class="shots"><img class="d" src="assets/buda-desktop.webp" alt="Sitio de Buda.com en computador" data-i18n-alt="alt.buda.d" width="1280" height="800" loading="lazy"><img class="m" src="assets/buda-mobile.webp" alt="Sitio de Buda.com en celular" data-i18n-alt="alt.buda.m" width="400" height="866" loading="lazy"></div>
+        </div>
+      </article>
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Buk</h3>
+        <p class="meta" data-i18n="buk.meta">Software Engineer • ene. 2025 – ene. 2026</p>
+        <div class="body">
+          <div>
+            <p data-i18n="buk.what">Software de RR.HH. y finanzas para empresas.</p>
+            <p data-i18n="buk.did">Migré el modelo de datos de beneficios sin errores para 7.000+ empresas y rediseñé su formulario: −80% de tickets.</p>
+            <p class="links"><a href="https://www.buk.cl" rel="noopener" target="_blank">buk.cl ↗</a></p>
+          </div>
+          <div class="shots"><img class="d" src="assets/buk-desktop.webp" alt="Sitio de Buk en computador" data-i18n-alt="alt.buk.d" width="1280" height="800" loading="lazy"><img class="m" src="assets/buk-mobile.webp" alt="Sitio de Buk en celular" data-i18n-alt="alt.buk.m" width="400" height="866" loading="lazy"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="proyectos" class="line wrap" aria-labelledby="proyectos-h">
+    <div class="line-head"><span class="badge" data-i18n="nav.proyectos">Proyectos</span><h2 id="proyectos-h" data-i18n="proyectos.h">Proyectos propios</h2></div>
+    <div class="track">
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>CarraFinance</h3>
+        <p class="meta" data-i18n="cf.meta">Dashboard de finanzas personales</p>
+        <div class="body">
+          <div>
+            <p data-i18n="cf.p">Inversiones, cripto, AFP y gastos en un solo lugar. Los gastos se registran solos desde notificaciones, correos y cartolas.</p>
+            <p class="stack">Next.js • Postgres • Drizzle • Vercel • Playwright</p>
+            <p class="note" data-i18n="cf.note">Captura con datos inventados.</p>
+          </div>
+          <div class="shots"><img class="d" src="assets/carrafinance-desktop.webp" alt="Dashboard CarraFinance en computador, con datos inventados" data-i18n-alt="alt.cf.d" width="1280" height="800" loading="lazy"><img class="m" src="assets/carrafinance-mobile.webp" alt="Dashboard CarraFinance en celular, con datos inventados" data-i18n-alt="alt.cf.m" width="400" height="866" loading="lazy"></div>
+        </div>
+      </article>
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>BitUnix Copytrader</h3>
+        <p class="meta" data-i18n="bx.meta">Visión por computador • piloto</p>
+        <div class="body">
+          <div>
+            <p data-i18n="bx.p">Lee con visión por computador el directo de un trader en YouTube para replicar sus operaciones por API. Hoy compara OCR contra un modelo de visión.</p>
+            <p class="stack">Python • PaddleOCR • Qwen2.5-VL</p>
+          </div>
+          <div class="shots solo"><img class="d" src="assets/bitunix.svg" alt="Diagrama de capas de BitUnix Copytrader: captura, detector de escena, gatillo, percepción, estado, riesgo y ejecución" data-i18n-alt="alt.bx" width="1280" height="800" loading="lazy"></div>
+        </div>
+      </article>
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>GitTruck VR Multiplayer</h3>
+        <p class="meta" data-i18n="gt.meta">Proyecto de magíster • realidad virtual</p>
+        <div class="body">
+          <div>
+            <p data-i18n="gt.p">Repositorios Git en VR multijugador: un treemap por commits y autor, con resúmenes de commits hechos con IA.</p>
+            <p class="stack">Unity • C# • Photon Fusion • Meta Quest • Cognitive3D</p>
+            <p class="note" data-i18n="gt.note">Ilustración: faltan capturas del proyecto.</p>
+          </div>
+          <div class="shots solo"><img class="d" src="assets/gittruck.svg" alt="Ilustración de un repositorio Git como treemap, coloreado por autor" data-i18n-alt="alt.gt" width="1280" height="800" loading="lazy"></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="hackatones" class="line wrap" aria-labelledby="hack-h">
+    <div class="line-head"><span class="badge" data-i18n="nav.hack">Hackatones</span><h2 id="hack-h" data-i18n="hack.h2">Construir en 36 y 48 horas</h2></div>
+    <div class="track">
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Hack The Challenge • NTT DATA</h3>
+        <p class="meta" data-i18n="ntt.meta">2022 • 1.er lugar</p>
+        <p class="hack-p" data-i18n="ntt.p">48 horas para coordinar mejor al geólogo en terreno con el operador de pala en una mina, usando VR y AR. Ganamos como Los Discípulos de Andrés.</p>
+        <div class="carousel" data-carousel><div class="c-track" tabindex="0" role="region" aria-label="Fotos de Hack The Challenge" data-i18n-aria="aria.ntt"><img src="assets/hack/ntt-1.webp" alt="Equipo Los Discípulos de Andrés con el cartel de primer lugar en Hack The Challenge" data-i18n-alt="alt.ntt1" width="480" height="720" loading="lazy"><img src="assets/hack/ntt-2.webp" alt="José Tomás en el escenario de la final de Hack The Challenge" data-i18n-alt="alt.ntt2" width="1286" height="720" loading="lazy"><img src="assets/hack/ntt-3.webp" alt="El equipo abrazándose al anunciarse los ganadores" data-i18n-alt="alt.ntt3" width="1080" height="720" loading="lazy"></div><div class="nav"><button type="button" aria-label="Foto anterior" data-i18n-aria="aria.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Foto siguiente" data-i18n-aria="aria.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      </article>
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Platanus Hack 2025 ft. Buk</h3>
+        <p class="meta" data-i18n="pl.meta">2025 • 2.º lugar, track Human Enhancement</p>
+        <p class="hack-p" data-i18n="pl.p">200 devs de Latinoamérica, 36 horas. Hicimos 0ratorIA, app para hablar mejor en público: ejercicios guiados, análisis de muletillas y limpieza de discursos con IA.</p>
+        <div class="carousel" data-carousel><div class="c-track" tabindex="0" role="region" aria-label="Fotos de Platanus Hack 2025" data-i18n-aria="aria.pl"><img src="assets/hack/platanus-1.webp" alt="El equipo de 0ratorIA en Platanus Hack 2025" data-i18n-alt="alt.pl1" width="1080" height="720" loading="lazy"><img src="assets/hack/platanus-2.webp" alt="El equipo con carteles de Platanus Hack en Buk" data-i18n-alt="alt.pl2" width="960" height="720" loading="lazy"><img src="assets/hack/platanus-3.webp" alt="El equipo trabajando durante la hackatón" data-i18n-alt="alt.pl3" width="1080" height="720" loading="lazy"><img src="assets/hack/platanus-4.webp" alt="El equipo escuchando las presentaciones" data-i18n-alt="alt.pl4" width="1080" height="720" loading="lazy"><img src="assets/hack/platanus-5.webp" alt="Foto grupal en Platanus Hack 2025" data-i18n-alt="alt.pl5" width="1080" height="720" loading="lazy"></div><div class="nav"><button type="button" aria-label="Foto anterior" data-i18n-aria="aria.prev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Foto siguiente" data-i18n-aria="aria.next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="formacion" class="line wrap" aria-labelledby="formacion-h">
+    <div class="line-head"><span class="badge" data-i18n="nav.formacion">Formación</span><h2 id="formacion-h" data-i18n="formacion.h">Formación y antes</h2></div>
+    <div class="track">
+      <article class="station edu"><span class="dot" aria-hidden="true"></span><h3 data-i18n="edu.msc">Magíster en Ciencias de la Ingeniería</h3><p>PUC • 2022–2025 • <span data-i18n="edu.msc2">Inteligencia artificial y experiencias inmersivas • Distinción Máxima</span></p></article>
+      <article class="station edu"><span class="dot" aria-hidden="true"></span><h3 data-i18n="edu.ind">Ingeniería Civil Industrial</h3><p>PUC • 2018–2025 • <span data-i18n="edu.ind2">Diploma en Ingeniería en Computación</span></p></article>
+      <article class="station edu"><span class="dot" aria-hidden="true"></span><h3 data-i18n="edu.before">Antes</h3><p><span data-i18n="edu.capstone">Coach de Capstone y ayudante, PUC</span> (2021–2024) • <span data-i18n="edu.cipycs">CIPYCS: full stack y realidad mixta</span> (2022–2023) • <span data-i18n="edu.houreka">HOUREKA!: backend y mobile</span> (2022) • <span data-i18n="edu.meik">Realidad virtual y aumentada: MEIK LABS e investigación FONDEF</span> (2021–2022)</p></article>
+    </div>
+  </section>
+  <section id="sitios" class="line wrap" aria-labelledby="sitios-h">
+    <div class="line-head"><span class="badge" data-i18n="nav.sitios">Sitios web</span><h2 id="sitios-h" data-i18n="sitios.h2">Para negocios</h2></div>
+    <div class="sitios-intro"><p data-i18n="sitios.p">En paralelo, hago landing pages y tiendas simples a pedido.</p></div>
+    <div class="track">
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3>Vero Deco Regalos</h3>
+        <p class="meta" data-i18n="vd.meta">Tienda vitrina • en desarrollo</p>
+        <div class="body">
+          <div>
+            <p data-i18n="vd.p1">Figuras pintadas a mano. Catálogo por ocasión y pedidos por WhatsApp, pensado para quien llega desde Instagram.</p>
+            <p data-i18n="vd.p2">Vero eligió este diseño entre tres propuestas.</p>
+            <p class="note" data-i18n="vd.note">Prototipo: fotos, precios y medidas de ejemplo.</p>
+          </div>
+          <div class="shots"><img class="d" src="assets/verodeco-desktop.webp" alt="Tienda Vero Deco en computador" data-i18n-alt="alt.vd.d" width="1280" height="800" loading="lazy"><img class="m" src="assets/verodeco-mobile.webp" alt="Tienda Vero Deco en celular" data-i18n-alt="alt.vd.m" width="400" height="866" loading="lazy"></div>
+        </div>
+      </article>
+      <article class="station">
+        <span class="dot" aria-hidden="true"></span>
+        <h3 class="how-h" data-i18n="how.h">Cómo trabajo</h3>
+        <ol class="how">
+          <li><h4 data-i18n="how.1h">Me cuentas de tu negocio</h4><p data-i18n="how.1p">Qué vendes, a quién, y qué tiene que pasar cuando alguien entra a tu sitio.</p></li>
+          <li><h4 data-i18n="how.2h">Eliges entre tres propuestas</h4><p data-i18n="how.2p">Te muestro tres diseños que puedes recorrer en el celular y en el computador. Eliges uno y lo afinamos juntos.</p></li>
+          <li><h4 data-i18n="how.3h">Lo publico</h4><p data-i18n="how.3p">Con tu dominio y HTTPS, liviano para que cargue rápido con datos móviles.</p></li>
+        </ol>
+        <div class="cta" style="margin-top:28px"><a class="btn" href="mailto:carrascoaravena.jt@gmail.com?subject=Quiero%20un%20sitio%20web" data-i18n="cta.order">Pide tu sitio</a></div>
+      </article>
+    </div>
+  </section>
+
+</main>
+
+<section id="contacto" class="contact" aria-labelledby="contacto-h">
+  <div class="wrap">
+    <h2 id="contacto-h" data-i18n="contact.h">Conversemos.</h2>
+    <p class="lead" data-i18n="contact.p">Escríbeme por una oportunidad, un proyecto o un sitio para tu negocio.</p>
+    <a class="mail" href="mailto:carrascoaravena.jt@gmail.com">carrascoaravena.jt@gmail.com</a>
+    <div class="contact-row"><div class="social"><a href="https://www.linkedin.com/in/jcarrascoa/" aria-label="LinkedIn" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg></a><a href="https://github.com/jcarrascoa7" aria-label="GitHub" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.38c.6.12.83-.26.83-.57L9 21.07c-3.34.72-4.04-1.61-4.04-1.61-.55-1.39-1.34-1.76-1.34-1.76-1.08-.74.09-.73.09-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1-.32 3.3 1.23a11.5 11.5 0 0 1 6 0c2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18a4.65 4.65 0 0 1 1.23 3.22c0 4.61-2.8 5.63-5.48 5.92.42.36.81 1.1.81 2.22l-.01 3.29c0 .31.2.69.82.57A12 12 0 0 0 12 .3"/></svg></a><a href="mailto:carrascoaravena.jt@gmail.com" aria-label="Correo" data-i18n-aria="aria.mail"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3-8-5.3zM18.2 7H5.8L12 11.1 18.2 7z"/></svg></a></div><a class="btn light" href="assets/cv/CV_Jose_Tomas_Carrasco_ES.pdf" data-i18n-href="href.cv" download data-i18n="cta.cv">Descargar CV</a></div>
+    <footer>© 2026 José Tomás Carrasco</footer>
+  </div>
+</section>
+
+<script src="shared/i18n.js"></script>
+<script>
+  document.documentElement.classList.add('js');
+  // La línea se llena hasta el 60% de la pantalla y cada estación se enciende al pasar por ahí.
+  const tracks = [...document.querySelectorAll('.track')];
+  const stations = [...document.querySelectorAll('.station')];
+  let queued = false;
+  function tick() {
+    queued = false;
+    const y = innerHeight * 0.6;
+    for (const t of tracks) {
+      const r = t.getBoundingClientRect();
+      t.style.setProperty('--p', Math.min(1, Math.max(0, (y - r.top) / r.height)).toFixed(3));
+    }
+    for (const s of stations) s.classList.toggle('reached', s.getBoundingClientRect().top + 18 < y);
+  }
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(tick); } }, { passive: true });
+  addEventListener('resize', tick);
+  tick();
+</script>
+</body>
+</html>
