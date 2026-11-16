@@ -2,7 +2,7 @@
 const EN = {
   title: 'José Tomás Carrasco · Software engineer',
   'nav.trabajos': 'Work', 'nav.proyectos': 'Projects', 'nav.hack': 'Hackathons', 'nav.formacion': 'Education', 'nav.sitios': 'Websites',
-  'cta.write': 'Get in touch', 'cta.order': 'Get your website', 'cta.work': 'See my experience', 'cta.cv': 'Download CV',
+  'cta.write': 'Get in touch', 'cta.work': 'See my experience', 'cta.cv': 'Download CV',
   'hero.h1': 'Software engineer building products used by thousands of people.',
   'hero.p': 'I lead loyalty and promotions at <b>Neat</b>; before that, <b>Buda</b> and <b>Buk</b>. MSc (AI & XR) and Industrial Engineering, UC Chile. I also build websites for small businesses.',
   'trabajos.h': 'Where I’ve worked',
